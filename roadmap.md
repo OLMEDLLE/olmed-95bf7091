@@ -1,6 +1,6 @@
 # Sklep OLMED
 
-- [ ] Połączyć Shopify — oczekuje na wybór nowego lub istniejącego sklepu i zatwierdzenie połączenia.
+- [x] Utworzyć nowy sklep Shopify — połączony; użytkownik odłożył przejęcie sklepu.
 - [ ] Dodać osobną część sklepową z katalogiem, wyszukiwaniem i motywami — wymaga połączenia Shopify.
 - [ ] Dodać koszyk i zakup przez Shopify — wymaga połączenia Shopify; dostępność BLIK i InPost zależy od konfiguracji sklepu.
 - [ ] Dodać interaktywne demonstracje asystenta i doboru części — po konfiguracji katalogu; bez deklarowania rzeczywistej weryfikacji VIN.
