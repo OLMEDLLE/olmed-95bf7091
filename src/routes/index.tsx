@@ -25,6 +25,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "OLMED Łęczna — Nowoczesna motoryzacja od 25 lat" },
       { property: "og:description", content: "Profesjonalny serwis, diagnostyka, części i OSKP w Łęcznej." },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:url", content: "https://olmed.lovable.app/" },
     ],
     links: [
