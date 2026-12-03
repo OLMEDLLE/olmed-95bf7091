@@ -14,6 +14,7 @@ import { Route as KlimatyzacjaLecznaRouteImport } from './routes/klimatyzacja-le
 import { Route as MechanikLecznaRouteImport } from './routes/mechanik-leczna'
 import { Route as SerwisAutaLecznaRouteImport } from './routes/serwis-auta-leczna'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SklepRouteImport } from './routes/sklep'
 import { Route as StacjaKontroliPojazdowLecznaRouteImport } from './routes/stacja-kontroli-pojazdow-leczna'
 
 const IndexRoute = IndexRouteImport.update({
@@ -41,6 +42,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SklepRoute = SklepRouteImport.update({
+  id: '/sklep',
+  path: '/sklep',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StacjaKontroliPojazdowLecznaRoute =
   StacjaKontroliPojazdowLecznaRouteImport.update({
     id: '/stacja-kontroli-pojazdow-leczna',
@@ -54,6 +60,7 @@ export interface FileRoutesByFullPath {
   '/mechanik-leczna': typeof MechanikLecznaRoute
   '/serwis-auta-leczna': typeof SerwisAutaLecznaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sklep': typeof SklepRoute
   '/stacja-kontroli-pojazdow-leczna': typeof StacjaKontroliPojazdowLecznaRoute
 }
 export interface FileRoutesByTo {
@@ -62,6 +69,7 @@ export interface FileRoutesByTo {
   '/mechanik-leczna': typeof MechanikLecznaRoute
   '/serwis-auta-leczna': typeof SerwisAutaLecznaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sklep': typeof SklepRoute
   '/stacja-kontroli-pojazdow-leczna': typeof StacjaKontroliPojazdowLecznaRoute
 }
 export interface FileRoutesById {
@@ -71,6 +79,7 @@ export interface FileRoutesById {
   '/mechanik-leczna': typeof MechanikLecznaRoute
   '/serwis-auta-leczna': typeof SerwisAutaLecznaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sklep': typeof SklepRoute
   '/stacja-kontroli-pojazdow-leczna': typeof StacjaKontroliPojazdowLecznaRoute
 }
 export interface FileRouteTypes {
@@ -81,6 +90,7 @@ export interface FileRouteTypes {
     | '/mechanik-leczna'
     | '/serwis-auta-leczna'
     | '/sitemap.xml'
+    | '/sklep'
     | '/stacja-kontroli-pojazdow-leczna'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -89,6 +99,7 @@ export interface FileRouteTypes {
     | '/mechanik-leczna'
     | '/serwis-auta-leczna'
     | '/sitemap.xml'
+    | '/sklep'
     | '/stacja-kontroli-pojazdow-leczna'
   id:
     | '__root__'
@@ -97,6 +108,7 @@ export interface FileRouteTypes {
     | '/mechanik-leczna'
     | '/serwis-auta-leczna'
     | '/sitemap.xml'
+    | '/sklep'
     | '/stacja-kontroli-pojazdow-leczna'
   fileRoutesById: FileRoutesById
 }
@@ -106,6 +118,7 @@ export interface RootRouteChildren {
   MechanikLecznaRoute: typeof MechanikLecznaRoute
   SerwisAutaLecznaRoute: typeof SerwisAutaLecznaRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SklepRoute: typeof SklepRoute
   StacjaKontroliPojazdowLecznaRoute: typeof StacjaKontroliPojazdowLecznaRoute
 }
 
@@ -146,6 +159,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sklep': {
+      id: '/sklep'
+      path: '/sklep'
+      fullPath: '/sklep'
+      preLoaderRoute: typeof SklepRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/stacja-kontroli-pojazdow-leczna': {
       id: '/stacja-kontroli-pojazdow-leczna'
       path: '/stacja-kontroli-pojazdow-leczna'
@@ -162,6 +182,7 @@ const rootRouteChildren: RootRouteChildren = {
   MechanikLecznaRoute: MechanikLecznaRoute,
   SerwisAutaLecznaRoute: SerwisAutaLecznaRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SklepRoute: SklepRoute,
   StacjaKontroliPojazdowLecznaRoute: StacjaKontroliPojazdowLecznaRoute,
 }
 export const routeTree = rootRouteImport
