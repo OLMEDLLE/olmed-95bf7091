@@ -15,7 +15,9 @@ import { Route as MechanikLecznaRouteImport } from './routes/mechanik-leczna'
 import { Route as SerwisAutaLecznaRouteImport } from './routes/serwis-auta-leczna'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SklepRouteImport } from './routes/sklep'
+import { Route as SklepInformacjeRouteImport } from './routes/sklep-informacje'
 import { Route as StacjaKontroliPojazdowLecznaRouteImport } from './routes/stacja-kontroli-pojazdow-leczna'
+import { Route as ProduktHandleRouteImport } from './routes/produkt.$handle'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -47,12 +49,22 @@ const SklepRoute = SklepRouteImport.update({
   path: '/sklep',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SklepInformacjeRoute = SklepInformacjeRouteImport.update({
+  id: '/sklep-informacje',
+  path: '/sklep-informacje',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StacjaKontroliPojazdowLecznaRoute =
   StacjaKontroliPojazdowLecznaRouteImport.update({
     id: '/stacja-kontroli-pojazdow-leczna',
     path: '/stacja-kontroli-pojazdow-leczna',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProduktHandleRoute = ProduktHandleRouteImport.update({
+  id: '/produkt/$handle',
+  path: '/produkt/$handle',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,7 +73,9 @@ export interface FileRoutesByFullPath {
   '/serwis-auta-leczna': typeof SerwisAutaLecznaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sklep': typeof SklepRoute
+  '/sklep-informacje': typeof SklepInformacjeRoute
   '/stacja-kontroli-pojazdow-leczna': typeof StacjaKontroliPojazdowLecznaRoute
+  '/produkt/$handle': typeof ProduktHandleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,7 +84,9 @@ export interface FileRoutesByTo {
   '/serwis-auta-leczna': typeof SerwisAutaLecznaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sklep': typeof SklepRoute
+  '/sklep-informacje': typeof SklepInformacjeRoute
   '/stacja-kontroli-pojazdow-leczna': typeof StacjaKontroliPojazdowLecznaRoute
+  '/produkt/$handle': typeof ProduktHandleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,7 +96,9 @@ export interface FileRoutesById {
   '/serwis-auta-leczna': typeof SerwisAutaLecznaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sklep': typeof SklepRoute
+  '/sklep-informacje': typeof SklepInformacjeRoute
   '/stacja-kontroli-pojazdow-leczna': typeof StacjaKontroliPojazdowLecznaRoute
+  '/produkt/$handle': typeof ProduktHandleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,7 +109,9 @@ export interface FileRouteTypes {
     | '/serwis-auta-leczna'
     | '/sitemap.xml'
     | '/sklep'
+    | '/sklep-informacje'
     | '/stacja-kontroli-pojazdow-leczna'
+    | '/produkt/$handle'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,7 +120,9 @@ export interface FileRouteTypes {
     | '/serwis-auta-leczna'
     | '/sitemap.xml'
     | '/sklep'
+    | '/sklep-informacje'
     | '/stacja-kontroli-pojazdow-leczna'
+    | '/produkt/$handle'
   id:
     | '__root__'
     | '/'
@@ -109,7 +131,9 @@ export interface FileRouteTypes {
     | '/serwis-auta-leczna'
     | '/sitemap.xml'
     | '/sklep'
+    | '/sklep-informacje'
     | '/stacja-kontroli-pojazdow-leczna'
+    | '/produkt/$handle'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,7 +143,9 @@ export interface RootRouteChildren {
   SerwisAutaLecznaRoute: typeof SerwisAutaLecznaRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SklepRoute: typeof SklepRoute
+  SklepInformacjeRoute: typeof SklepInformacjeRoute
   StacjaKontroliPojazdowLecznaRoute: typeof StacjaKontroliPojazdowLecznaRoute
+  ProduktHandleRoute: typeof ProduktHandleRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -166,11 +192,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SklepRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sklep-informacje': {
+      id: '/sklep-informacje'
+      path: '/sklep-informacje'
+      fullPath: '/sklep-informacje'
+      preLoaderRoute: typeof SklepInformacjeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/stacja-kontroli-pojazdow-leczna': {
       id: '/stacja-kontroli-pojazdow-leczna'
       path: '/stacja-kontroli-pojazdow-leczna'
       fullPath: '/stacja-kontroli-pojazdow-leczna'
       preLoaderRoute: typeof StacjaKontroliPojazdowLecznaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produkt/$handle': {
+      id: '/produkt/$handle'
+      path: '/produkt/$handle'
+      fullPath: '/produkt/$handle'
+      preLoaderRoute: typeof ProduktHandleRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -183,7 +223,9 @@ const rootRouteChildren: RootRouteChildren = {
   SerwisAutaLecznaRoute: SerwisAutaLecznaRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SklepRoute: SklepRoute,
+  SklepInformacjeRoute: SklepInformacjeRoute,
   StacjaKontroliPojazdowLecznaRoute: StacjaKontroliPojazdowLecznaRoute,
+  ProduktHandleRoute: ProduktHandleRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
