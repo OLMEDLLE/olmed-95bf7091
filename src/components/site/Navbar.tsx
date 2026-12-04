@@ -4,6 +4,7 @@ import { Phone, MapPin, Facebook, Menu, X } from "lucide-react";
 import logoOlmed from "@/assets/logo-olmed.png";
 
 const links = [
+  { to: "/sklep", label: "Sklep" },
   { to: "/mechanik-leczna", label: "Mechanik" },
   { to: "/klimatyzacja-leczna", label: "Klimatyzacja" },
   { to: "/serwis-auta-leczna", label: "Serwis auta" },
