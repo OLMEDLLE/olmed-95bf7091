@@ -1,6 +1,6 @@
 # Sklep OLMED
 
-- [ ] Dodać odbiór osobisty z rezerwacją za 1 zł — oczekuje na decyzję, czy 1 zł jest zaliczką odliczaną od ceny produktu, czy dodatkową opłatą; nie zmieniać płatności przed odpowiedzią.
+- [ ] Dodać opłatę 1 zł za rezerwację części na 2 dni i odbiór osobisty; produkty płatne przy odbiorze gotówką/kartą lub online. Sprawdzić dostępność płatności i ograniczenia rezerwacji magazynowej Shopify.
 
 - [x] Naprawić brakujące trasy `/produkt/$handle` i `/sklep-informacje` — automatyczna kontrola zakończona „build OK”; sprawdzono stronę informacji i obsługę nieistniejącego produktu.
 - [x] Naprawić ładowanie katalogu i koszyka bez uprawnienia do liczby sztuk, dodać „Sklep” do menu i sprawdzić przejście do produktu oraz koszyka — test regresji zaliczony; telefon i komputer bez błędów wykonania.
